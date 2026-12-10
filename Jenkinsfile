@@ -2,14 +2,14 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven3'
+        maven 'Maven-3'
         dockerTool 'Docker'
     }
 
     environment {
         DOCKER_IMAGE = "zayidkhan/jenkins-docker-demo"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
-        PATH = "${tool 'Maven3'}\\bin;${tool 'Docker'}\\bin;${tool 'Docker'};${env.PATH}"
+        PATH = "${tool 'Maven-3'}\\bin;${tool 'Docker'}\\bin;${tool 'Docker'};${env.PATH}"
     }
 
     stages {
