@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "dockerhub-zayidkhan/jenkins-docker-demo"
+        DOCKER_IMAGE = "zayidkhan/jenkins-docker-demo"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     }
 
