@@ -1,9 +1,15 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven3'
+        dockerTool 'Docker'
+    }
+
     environment {
         DOCKER_IMAGE = "zayidkhan/jenkins-docker-demo"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
+        PATH = "${tool 'Maven3'}\\bin;${tool 'Docker'}\\bin;${tool 'Docker'};${env.PATH}"
     }
 
     stages {
@@ -46,7 +52,7 @@ pipeline {
                     )
                 ]) {
                     bat '''
-                        echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USERNAME% --password-stdin
+                        echo %DOCKER_PASSWORD%| docker login -u %DOCKER_USERNAME% --password-stdin
                         docker push %DOCKER_IMAGE%:%IMAGE_TAG%
                         docker push %DOCKER_IMAGE%:latest
                         docker logout
