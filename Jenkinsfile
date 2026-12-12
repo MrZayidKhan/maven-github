@@ -8,6 +8,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = "zayidkhan/jenkins-docker-demo"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
+        PATH = "C:\\Users\\khanz\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
