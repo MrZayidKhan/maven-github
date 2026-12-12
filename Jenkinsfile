@@ -3,13 +3,11 @@ pipeline {
 
     tools {
         maven 'Maven-3'
-        dockerTool 'Docker'
     }
 
     environment {
         DOCKER_IMAGE = "zayidkhan/jenkins-docker-demo"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
-        PATH = "${tool 'Maven-3'}\\bin;${tool 'Docker'}\\bin;${tool 'Docker'};${env.PATH}"
     }
 
     stages {
